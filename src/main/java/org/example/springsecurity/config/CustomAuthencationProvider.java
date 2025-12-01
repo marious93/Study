@@ -14,8 +14,13 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class CustomAuthencationProvider implements AuthenticationProvider {
-    @Autowired
-    private MyUserRepository dao;
+
+    private final MyUserRepository dao;
+
+    public CustomAuthencationProvider(MyUserRepository dao) {
+        this.dao = dao;
+    }
+
     @Override
     public Authentication authenticate(Authentication authentication)
             throws AuthenticationException {
@@ -38,8 +43,10 @@ public class CustomAuthencationProvider implements AuthenticationProvider {
         return new UsernamePasswordAuthenticationToken(
                 principal, password, principal.getAuthorities());
     }
+
     @Override
     public boolean supports(Class<?> authentication) {
         return authentication.equals(UsernamePasswordAuthenticationToken.class);
     }
+
 }
