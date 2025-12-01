@@ -1,7 +1,0 @@
-#spring.application.name=spring security
-
-spring:
-  security:
-    user:
-      name: user
-      password: user
